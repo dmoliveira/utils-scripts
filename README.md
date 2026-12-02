@@ -47,6 +47,8 @@ make verify
 
 On macOS, `make install-mac` now installs the toolchain plus the terminal apps `Ghostty`, `WezTerm`, and `iTerm2`, then syncs the managed local setup files: `~/.zshrc`, `~/.tmux.conf`, `~/.vimrc`, `~/.config/starship.toml`, `~/.config/nvim/init.lua`, `~/.wezterm.lua`, `~/.config/ghostty/config`, `~/Library/Application Support/iTerm2/DynamicProfiles/utils-scripts.json`, `~/Library/Application Support/Rectangle/RectangleConfig.json`, `~/.config/borders/bordersrc`, `~/.skhdrc`, `~/.codex/config.template.toml`, and local helper scripts in `~/.local/bin`. Add `--desktop-extras` if you also want optional desktop apps and window tools such as `Stats`, `Raycast`, `Rectangle`, `AltTab`, `DockDoor`, `Maccy`, `Espanso`, `Tailscale`, `AppCleaner`, `borders`, `yabai`, and `skhd`; services stay manual unless you start them yourself.
 
+The macOS installer updates installed Homebrew formulae and casks before syncing managed configs. Close apps and stop services first if they must remain available. `./install_my_programs_mac --dry-run` previews actions without updating packages, copying configs, or applying the Codex template.
+
 First five minutes after install:
 
 ```bash
@@ -119,6 +121,7 @@ make cheatsheet-index-check
 make quick-cards-check
 make top10-cards-check
 make golden-path-guards-check
+make macos-installer-check
 make quick-commands-sync-check
 make smoke-guards-check
 make ci-quick-guards-check
