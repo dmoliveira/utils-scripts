@@ -27,6 +27,8 @@ For the extra macOS desktop apps, use `./install_my_programs_mac --desktop-extra
 
 On macOS, the installer also syncs the repo-managed terminal and editor setup into your home directory, including Zsh, tmux, Vim, Starship, Neovim, WezTerm, Ghostty, iTerm2 dynamic profiles, the Rectangle shortcut config, a default JankyBorders config, a starter `skhd` config, the Codex template config, and helper scripts under `~/.local/bin`.
 
+The macOS install also upgrades installed Homebrew formulae and casks. Close apps and stop services first if they must stay available during the update. Use `./install_my_programs_mac --dry-run` to preview without applying package updates, config copies, or the Codex template.
+
 ### Optional macOS window tools
 
 Run `make install-mac ARGS="--desktop-extras"` when you also want optional macOS window tools from Homebrew, including `Stats`, `Raycast`, `Rectangle`, `AltTab`, `DockDoor`, `Maccy`, `Espanso`, `Tailscale`, `AppCleaner`, `borders`, `yabai`, and `skhd`.

@@ -283,7 +283,7 @@ install_repo_configs() {
   backup_copy "./run_commands/my_zshrc" "$HOME/.zshrc"
   backup_copy "./run_commands/my_tmux.conf" "$HOME/.tmux.conf"
   backup_copy "./run_commands/my_vimrc" "$HOME/.vimrc"
-  backup_copy "./run_commands/my_startship.toml" "$HOME/.config/starship.toml"
+  backup_copy "./run_commands/my_starship.toml" "$HOME/.config/starship.toml"
   backup_copy "./run_commands/my_ghostty_config" "$HOME/.config/ghostty/config"
   backup_copy "./run_commands/bordersrc" "$HOME/.config/borders/bordersrc"
   run_cmd chmod +x "$HOME/.config/borders/bordersrc"
@@ -400,7 +400,7 @@ fi
 
 echo "Updating Homebrew..."
 run_cmd brew update
-run_cmd brew upgrade
+run_cmd brew upgrade --greedy
 
 # 🧰 Core developer tools
 run_cmd brew install \
@@ -452,7 +452,7 @@ install_tmux_plugins
 install_window_manager_examples
 
 if [[ -x "$HOME/.local/bin/codex_apply_config" ]]; then
-  "$HOME/.local/bin/codex_apply_config"
+  run_cmd "$HOME/.local/bin/codex_apply_config"
 fi
 
 # 🧮 Lua / auxiliary tools (optional)

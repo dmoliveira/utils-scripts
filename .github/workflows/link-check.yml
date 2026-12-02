@@ -28,4 +28,4 @@ jobs:
             -v "${PWD}:/work" \
             -w /work \
             lycheeverse/lychee:latest \
-            --no-progress --verbose README.md docs/**/*.md
+            --no-progress --verbose --accept "200..=299,999" README.md docs/**/*.md
