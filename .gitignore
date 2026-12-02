@@ -12,3 +12,8 @@ run_commands/tmux/
 
 # local generated artifacts
 .tmp/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
