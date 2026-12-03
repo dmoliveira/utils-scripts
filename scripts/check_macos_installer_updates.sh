@@ -10,6 +10,13 @@ if ! grep -Fq 'run_cmd brew upgrade --greedy' "${installer}"; then
   exit 1
 fi
 
+for formula in actionlint gitleaks eza; do
+  if ! grep -Fq "install_optional_brew_formula ${formula}" "${installer}"; then
+    echo "macOS installer must install the ${formula} developer CLI"
+    exit 1
+  fi
+done
+
 if ! grep -Fq 'backup_copy "./run_commands/my_starship.toml" "$HOME/.config/starship.toml"' "${installer}"; then
   echo "macOS installer must sync the documented Starship template"
   exit 1

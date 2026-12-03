@@ -22,6 +22,9 @@ Tool-specific cheatsheets (pick one and get productive in minutes):
 - `docs/cheatsheets/procs.md`
 - `docs/cheatsheets/xh.md`
 - `docs/cheatsheets/doggo.md`
+- `docs/cheatsheets/actionlint.md`
+- `docs/cheatsheets/gitleaks.md`
+- `docs/cheatsheets/eza.md`
 - `docs/cheatsheets/trivy.md`
 - `docs/cheatsheets/kubectl.md`
 - `docs/cheatsheets/k9s.md`
@@ -62,9 +65,20 @@ Tool-specific cheatsheets (pick one and get productive in minutes):
   - `lazygit`
 - `watchexec`: rerun checks while files change.
   - `watchexec -e py,sh,lua,md 'make verify'`
+- `actionlint`: check GitHub Actions workflow syntax, expressions, and common mistakes.
+  - `actionlint`
+- `gitleaks`: scan Git history or pending changes for likely secrets; redact findings in terminal output.
+  - `gitleaks git --redact .`
+  - `gitleaks git --pre-commit --redact`
 - `trivy`: quick security scan for repo or container image.
   - `trivy fs .`
   - `trivy image python:3.12`
+
+### 📂 File listings
+
+- `eza`: interactive `ls` alternative with Git status, extended metadata, icons, and tree views.
+  - `eza -la --git --icons=auto .`
+  - `eza --tree --level=2 --git-ignore .`
 
 ### ⚡ Performance and size analysis
 
@@ -103,8 +117,9 @@ Tool-specific cheatsheets (pick one and get productive in minutes):
 
 1. Start `tmux-delivery`.
 2. Keep `watchexec` running `make verify` on changes.
-3. Run `trivy fs .` in security window before final push.
-4. Use `lazygit` to stage clean commits and verify diff scope.
+3. Run `actionlint` to validate workflow changes.
+4. Run `gitleaks git --redact .` and `trivy fs .` before final push.
+5. Use `lazygit` to stage clean commits and verify diff scope.
 
 ### 🚨 Scenario 3: Production incident triage
 
@@ -116,6 +131,7 @@ Tool-specific cheatsheets (pick one and get productive in minutes):
 ## 🌱 Suggested Team Habits
 
 - Keep one named tmux session per project stream (research, delivery, incident).
-- Run `trivy fs .` at least once before opening a PR to catch easy security issues early.
+- Run `gitleaks git --redact .` and `trivy fs .` before opening a PR to catch likely secrets and common security issues.
+- Run `actionlint` when adding or changing GitHub Actions workflows.
 - Use `hyperfine` for any performance claim in reviews.
 - Use `dua i` weekly to avoid disk growth surprises on data projects.

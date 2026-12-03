@@ -14,6 +14,12 @@ Quick chooser for common paths.
 2. [Cheatsheets](Cheatsheets)
 3. [All Docs Mirror](All-Docs)
 
+## Developer tool quick starts
+
+- `actionlint` checks GitHub Actions workflows.
+- `gitleaks git --redact .` scans repository history for likely secrets while masking findings.
+- `eza -la --git --icons=auto .` shows a detailed, Git-aware directory listing.
+
 For the full command matrix, see `Guide-Workflow-Matrix` in the mirrored docs pages.
 
 `CONTINUE_TAG: #continue-utils`

@@ -11,9 +11,13 @@ lazygit
 ## Reliability gate
 
 ```bash
+actionlint
+gitleaks git --redact .
 make doctor-full
 trivy fs .
 ```
+
+For a Git-aware directory overview, run `eza -la --git --icons=auto .`.
 
 ## Incident loop
 

@@ -12,6 +12,9 @@ Good starting points:
 - `br.md`
 - `gh.md`
 - `kubectl.md`
+- `actionlint.md`
+- `gitleaks.md`
+- `eza.md`
 - `trivy.md`
 
 Full index: `docs/cheatsheets/index.md`

@@ -19,11 +19,15 @@ watchexec -e py,sh,lua,md 'make verify'
 ## Reliability checks before merge
 
 ```bash
+actionlint
+gitleaks git --redact .
 make shell-lint
 pre-commit run --all-files
 make verify-strict
 trivy fs .
 ```
+
+Use `eza -la --git .` for a quick directory listing that shows Git status. See the [actionlint](cheatsheets/actionlint.md), [gitleaks](cheatsheets/gitleaks.md), and [eza](cheatsheets/eza.md) cheatsheets for detailed usage and safety notes.
 
 ## Docs and discoverability loops
 

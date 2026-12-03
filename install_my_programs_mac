@@ -209,6 +209,9 @@ install_productivity_cli_stack() {
   install_optional_brew_formula yq
   install_optional_brew_formula shellcheck
   install_optional_brew_formula shfmt
+  install_optional_brew_formula actionlint "actionlint (GitHub Actions linter)"
+  install_optional_brew_formula gitleaks "gitleaks (secret scanner)"
+  install_optional_brew_formula eza "eza (modern ls replacement)"
   install_optional_brew_formula git-delta "git-delta (delta)"
   install_optional_brew_formula tealdeer "tealdeer (tldr)"
   install_optional_brew_formula gawk

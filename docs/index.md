@@ -58,6 +58,7 @@ Keep docs, checks, and release flow aligned.
 
 - install + verify flow for macOS and Debian/Ubuntu
 - command references for daily delivery work
+- focused guides for workflow linting, secret scanning, and Git-aware file listings
 - release and CI guardrails that keep docs/scripts aligned
 - wiki source in `wiki/` for GitHub Wiki sync
 
