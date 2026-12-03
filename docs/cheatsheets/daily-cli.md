@@ -15,8 +15,17 @@ jq '.[] | {name, private}' repos.json
 ```bash
 shellcheck install_my_programs_unix
 shfmt -w install_my_programs_unix install_my_programs_mac install_my_programs_debian
+actionlint
 pre-commit run --all-files
 make doctor-full
+```
+
+## File listings and secret checks
+
+```bash
+eza -la --git --icons=auto .
+eza --tree --level=2 --git-ignore .
+gitleaks git --pre-commit --redact
 ```
 
 ## Git readability

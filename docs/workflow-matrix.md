@@ -17,8 +17,10 @@ Use this matrix to pick the shortest path for your goal.
 | Goal | Command path | Outcome |
 | --- | --- | --- |
 | Fast edit/verify loop | `tmux-delivery` and `watchexec -e py,sh,lua,md 'make verify'` | Tight feedback cycle |
+| GitHub Actions validation | `actionlint` | Catch workflow syntax and expression mistakes |
 | Incident triage | `tmux-incident`, `procs --sortd cpu`, `kubectl get pods -A` | Faster diagnosis |
 | Performance claims | `hyperfine --warmup 1 '<old>' '<new>'` | Reproducible benchmarks |
+| Secret scan | `gitleaks git --redact .` | Detect likely secrets in repository history with redacted output |
 | Security pass | `trivy fs .` | Early risk visibility |
 | Memorize essentials | Read `top-10-power-user-commands.md` | Higher daily throughput |
 

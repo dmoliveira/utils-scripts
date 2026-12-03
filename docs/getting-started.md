@@ -29,6 +29,18 @@ On macOS, the installer also syncs the repo-managed terminal and editor setup in
 
 The macOS install also upgrades installed Homebrew formulae and casks. Close apps and stop services first if they must stay available during the update. Use `./install_my_programs_mac --dry-run` to preview without applying package updates, config copies, or the Codex template.
 
+### Included developer CLI tools
+
+The macOS setup includes these additional tools:
+
+| Tool | What it does | Quick start |
+| --- | --- | --- |
+| [actionlint](cheatsheets/actionlint.md) | Checks GitHub Actions workflow syntax, expressions, and common mistakes. | `actionlint` |
+| [gitleaks](cheatsheets/gitleaks.md) | Scans Git history or changed files for likely secrets; `--redact` masks findings in output. | `gitleaks git --redact .` |
+| [eza](cheatsheets/eza.md) | Enhances directory listings with Git status, metadata, icons, and tree views. | `eza -la --git --icons=auto .` |
+
+`eza` does not replace `ls` automatically; use it directly or add personal interactive-shell aliases. Avoid relying on it in scripts that expect standard `ls` behavior.
+
 ### Optional macOS window tools
 
 Run `make install-mac ARGS="--desktop-extras"` when you also want optional macOS window tools from Homebrew, including `Stats`, `Raycast`, `Rectangle`, `AltTab`, `DockDoor`, `Maccy`, `Espanso`, `Tailscale`, `AppCleaner`, `borders`, `yabai`, and `skhd`.

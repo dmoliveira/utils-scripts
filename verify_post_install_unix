@@ -247,6 +247,12 @@ check_optional_command trivy "command 'trivy' available"
 check_optional_command zellij "command 'zellij' available"
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
+  check_optional_command actionlint "command 'actionlint' available"
+  check_optional_command gitleaks "command 'gitleaks' available"
+  check_optional_command eza "command 'eza' available"
+fi
+
+if [[ "$(uname -s)" == "Darwin" ]]; then
   say "==> Checking Ghostty on macOS"
   if [[ -x "/Applications/Ghostty.app/Contents/MacOS/ghostty" ]]; then
     pass "Ghostty app binary exists"
