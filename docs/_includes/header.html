@@ -1,0 +1,21 @@
+{% capture guide_links %}
+  {% for path in site.header_pages %}
+    {% assign guide = site.pages | where: "path", path | first %}
+    {% if guide.title %}
+      <a class="page-link" href="{{ guide.url | relative_url }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{{ guide.title | escape }}</a>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav class="site-nav" aria-label="Guides">
+      <details class="guide-menu">
+        <summary>Menu</summary>
+        {{ guide_links }}
+      </details>
+      <div class="guide-links">{{ guide_links }}</div>
+    </nav>
+  </div>
+</header>

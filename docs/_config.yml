@@ -1,4 +1,6 @@
 title: utils-scripts Docs
+url: https://dmoliveira.github.io
+baseurl: /utils-scripts
 description: Practical terminal-first setup and workflow docs for utils-scripts.
 theme: minima
 markdown: kramdown

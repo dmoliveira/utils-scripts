@@ -1,9 +1,8 @@
 ---
 ---
 
-@import "minima";
-
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "minima";
 
 :root {
   --bg-top: #f6f4ee;
@@ -51,42 +50,52 @@ body::after {
 }
 
 .site-header {
-  border-top: 8px solid var(--brand);
+  position: relative;
+  z-index: 1;
+  border-top: 0;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(6px);
 }
 
+.site-header .wrapper { max-width: 1160px; }
+
 .site-title,
 .site-title:visited {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
+  font-size: 1.25rem;
   color: var(--brand-strong);
-  letter-spacing: 0.01em;
+  letter-spacing: -.04em;
 }
 
+.site-nav .page-link:not(:last-child) { margin-right: 0; }
+
 .site-nav .page-link {
-  margin-left: 0.7rem;
-  padding: 0.35rem 0.62rem;
-  border-radius: 999px;
-  font-size: 0.92rem;
+  padding: .6rem .42rem;
+  border-radius: 6px;
+  font-size: .85rem;
   color: var(--brand-strong);
   border: 1px solid transparent;
   white-space: nowrap;
 }
 
-.site-nav .page-link:hover {
+.site-nav .page-link:hover, .site-nav .page-link[aria-current] {
   border-color: #bfd1ea;
   background: #f4f8ff;
   text-decoration: none;
 }
 
+.page-content { padding: 1rem; }
+.page-content a { text-underline-offset: .23em; }
+.page-content p a { text-decoration: underline; }
+.page-content .highlight .nb { color: #075978; }
 .page-content .wrapper {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 2rem 2.25rem;
-  box-shadow: 0 24px 50px rgba(12, 38, 71, 0.08);
+  overflow-wrap: anywhere;
   max-width: 1040px;
 }
 
@@ -210,23 +219,36 @@ h3 {
   padding: 0.35rem 0.65rem;
 }
 
-@media (max-width: 720px) {
+.guide-menu { display: none; }
+@media (max-width: 920px) {
   .site-nav {
+    position: absolute;
+    right: 15px;
+    top: 5px;
+    max-width: calc(100% - 30px);
+    text-align: right;
+    line-height: 1.5;
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 12px;
   }
 
+  .guide-links { display: none; }
+  .guide-menu { display: block; }
+  .guide-menu summary { padding-inline: 14px; line-height: 44px; cursor: pointer; font-weight: 600; }
+  .guide-menu[open] { padding-bottom: .5rem; box-shadow: 0 15px 30px #0c243120; }
   .site-nav .page-link {
-    margin: 0.2rem 0;
+    margin: 0;
+    padding: .7rem 1rem;
     display: block;
     white-space: normal;
   }
+}
 
+@media (max-width: 720px) {
   .page-content .wrapper {
     padding: 1.25rem 1rem;
     border-radius: 12px;
-    box-shadow: 0 10px 24px rgba(12, 38, 71, 0.08);
   }
 
   h1 {
@@ -238,12 +260,13 @@ h3 {
   }
 }
 
-@media (min-width: 721px) {
+@media (min-width: 921px) {
   .site-header .wrapper {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: .75rem;
+    padding-block: .7rem;
   }
 
   .site-title {
@@ -261,15 +284,73 @@ h3 {
     line-height: 1.2;
   }
 
-  .site-nav .trigger {
+  .guide-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.35rem 0.45rem;
+    gap: .2rem;
     max-width: 100%;
   }
 
   .site-nav .page-link {
     margin-left: 0;
   }
+}
+
+@media (min-width: 921px) and (max-width: 1200px) {
+  .site-header .wrapper { flex-direction: column; gap: 4px; }
+  .site-header .site-title, .site-header .site-nav { margin-inline: auto; }
+  .guide-links { justify-content: center; }
+}
+.terminal-intro {
+  border-radius: 1.2rem;
+  padding: 3rem;
+  margin-bottom: 1.1rem;
+  background: linear-gradient(90deg, #0c2431 30%, transparent 82%),
+    url("workstation.webp") right center / 68% auto no-repeat, #0c2431;
+}
+.terminal-intro small { color: #ffc785; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.terminal-intro h1 { max-width: 11ch; margin-block: .9rem; color: white; font-size: 4rem; line-height: .98; letter-spacing: -.055em; font-weight: 700; }
+.terminal-intro p { color: #dcecf4; max-width: 39ch; width: 48%; }
+.terminal-intro a { display: inline-block; padding-block: .8rem; color: white; font-weight: 600; }
+.terminal-intro a.start { background: #ffcc8c; color: #142633; border-radius: .55rem; margin-right: 1rem; padding-inline: 1rem; }
+.installer { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.installer label { font-weight: 600; }
+.installer select, .installer button {
+  border-radius: .6rem;
+  font: 600 1rem system-ui;
+  min-height: 44px;
+  border: 1px solid #7694a4;
+  padding: .55rem .85rem;
+  cursor: pointer;
+}
+.installer button { background: #0c5874; color: #fff; margin-left: auto; }
+.installer button:hover { background: #134159; }
+.installer pre { flex: 1 1 100%; min-width: 0; }
+.installer pre, .installer code { background: #102835; color: #b5f8db; padding: 1.2rem; border: 0; box-shadow: none; }
+.installer pre code { padding: 0; }
+.page-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.paths section { background: #f4f8fa; border-radius: 1rem; padding: 1rem; }
+.paths h3 { margin-top: 0; padding: 0; background: none; border: 0; }
+.paths ul { list-style: none; margin: 0; }
+.paths a { display: block; padding-block: .55rem; border-top: 1px solid #dbe6eb; }
+:focus-visible { outline: 3px solid #d57c2a; outline-offset: 4px; }
+@media (max-width: 900px) {
+  .paths { grid-template-columns: 1fr; }
+  .terminal-intro { padding: 2rem; }
+  .terminal-intro h1 { font-size: 3.1rem; }
+}
+@media (max-width: 720px) {
+  .page-content { padding: .5rem; }
+  .terminal-intro {
+    background: linear-gradient(transparent, #0c2431 36vw), url("workstation.webp") center -4vw / 100% auto no-repeat, #0c2431;
+    padding: 35vw 1.2rem 1.2rem;
+  }
+  .terminal-intro h1 { font-size: 2.6rem; }
+  .terminal-intro p { width: auto; }
+  .terminal-intro small { font-size: .68rem; }
+  .installer select { min-width: 0; flex: 1; }
+  .installer button { width: 100%; }
+  .installer code { font-size: .83rem; }
 }
