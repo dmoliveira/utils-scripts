@@ -120,7 +120,7 @@ install_brew_tap() {
     return
   fi
 
-  if brew tap | grep -qx "$tap"; then
+  if brew tap | grep -x "$tap" >/dev/null; then
     echo "✅ Homebrew tap ${tap} already available"
     return
   fi
