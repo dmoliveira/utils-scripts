@@ -302,55 +302,353 @@ h3 {
   .site-header .site-title, .site-header .site-nav { margin-inline: auto; }
   .guide-links { justify-content: center; }
 }
-.terminal-intro {
-  border-radius: 1.2rem;
-  padding: 3rem;
-  margin-bottom: 1.1rem;
-  background: linear-gradient(90deg, #0c2431 30%, transparent 82%),
-    url("workstation.webp") right center / 68% auto no-repeat, #0c2431;
+
+.page-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #d57c2a; outline-offset: 4px; }
+
+// The guide has its own work surface; prose pages use the Minima wrapper above.
+.page-content .wrapper:has(> .setup-desk) {
+  max-width: 1120px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
-.terminal-intro small { color: #ffc785; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
-.terminal-intro h1 { max-width: 11ch; margin-block: .9rem; color: white; font-size: 4rem; line-height: .98; letter-spacing: -.055em; font-weight: 700; }
-.terminal-intro p { color: #dcecf4; max-width: 39ch; width: 48%; }
-.terminal-intro a { display: inline-block; padding-block: .8rem; color: white; font-weight: 600; }
-.terminal-intro a.start { background: #ffcc8c; color: #142633; border-radius: .55rem; margin-right: 1rem; padding-inline: 1rem; }
-.installer { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
-.installer label { font-weight: 600; }
-.installer select, .installer button {
-  border-radius: .6rem;
-  font: 600 1rem system-ui;
+
+.setup-desk {
+  --gutter: clamp(1.5rem, 3.6vw, 3rem);
+  background: var(--panel);
+  border-radius: 1.2rem;
+  box-shadow: 0 1px 2px #0c243124, 0 12px 30px #0c24310d;
+}
+
+.terminal-intro {
+  position: relative;
+  isolation: isolate;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: clamp(1.6rem, 3vw, 2.5rem) var(--gutter);
+  background: #0c2431;
+}
+
+.terminal-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 34%;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0c2431 2%, transparent 43%),
+    url("workstation.webp") center / cover;
+}
+
+.terminal-intro small {
+  display: block;
+  color: #ffcc8c;
+  font: 500 .8rem/1.4 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.terminal-intro h1 {
+  max-width: 11ch;
+  margin-block: .6rem .8rem;
+  color: white;
+  font-size: clamp(2.65rem, 5vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+.terminal-intro p {
+  color: #dcecf4;
+  max-width: 38ch;
+  width: 44%;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+.terminal-intro p, .install-options p { text-wrap: balance; }
+.intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; }
+.terminal-intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 46px;
+  color: white;
+  font-weight: 600;
+}
+.terminal-intro a.start {
+  background: #ffcc8c;
+  color: #142633;
+  border-radius: .55rem;
+  padding-inline: 1.1rem;
+}
+.terminal-intro a.start:hover { background: #ffdcac; text-decoration: none; }
+.find-guide svg { color: #8fedce; }
+
+// Platform picker and copyable terminal
+.installer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: var(--gutter);
+  align-items: center;
+  padding: 1.65rem var(--gutter);
+}
+.installer h2, .guide-finder h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.16;
+  margin: 0;
+  padding: 0;
+  color: #112f40;
+}
+.installer h2::after, .guide-finder h2::after { display: none; }
+.install-options p { margin: .6rem 0 1rem; line-height: 1.5; color: var(--ink-soft); }
+.platform { display: flex; align-items: center; gap: .8rem; }
+.platform label { font-weight: 600; }
+.installer select, .installer button, .guide-filter button {
   min-height: 44px;
-  border: 1px solid #7694a4;
-  padding: .55rem .85rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: .5rem;
   cursor: pointer;
 }
-.installer button { background: #0c5874; color: #fff; margin-left: auto; }
-.installer button:hover { background: #134159; }
-.installer pre { flex: 1 1 100%; min-width: 0; }
-.installer pre, .installer code { background: #102835; color: #b5f8db; padding: 1.2rem; border: 0; box-shadow: none; }
-.installer pre code { padding: 0; }
-.page-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.paths { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
-.paths section { background: #f4f8fa; border-radius: 1rem; padding: 1rem; }
-.paths h3 { margin-top: 0; padding: 0; background: none; border: 0; }
+.installer select {
+  flex: 1;
+  min-width: 0;
+  padding-inline: .65rem;
+  border: 1px solid #819ba7;
+  background: #f7fafb;
+  color: #103347;
+}
+.installer select:hover { border-color: var(--brand-strong); }
+.install-terminal { background: #0c2431; border-radius: .85rem; }
+.terminal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  gap: .4rem;
+  padding: .35rem .5rem .35rem 1.15rem;
+  border-bottom: 1px solid #30505f;
+}
+.terminal-bar span { color: #c1d4db; font: 500 .85rem "IBM Plex Mono", monospace; }
+.terminal-bar span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 2.5rem;
+  border-radius: 50%;
+  background: #ff917e;
+  box-shadow: 14px 0 #ffcc8c, 28px 0 #7edfc2;
+}
+.installer button {
+  padding: .4rem .85rem;
+  background: #b3f2db;
+  color: #0a3540;
+  border: 0;
+  font-size: .9rem;
+}
+.installer button:hover { background: #d0ffec; }
+.installer button::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -.05em;
+  width: .6em;
+  height: .74em;
+  margin: 0 .6em 0 .22em;
+  border: 1.5px solid;
+  border-radius: 2px;
+  box-shadow: -.2em -.2em 0 -.05em #b3f2db, -.2em -.2em 0 .04em;
+}
+.installer pre, .installer pre code {
+  background: transparent;
+  color: #ecf6fa;
+  font-size: clamp(.825rem, 1.22vw, .94rem);
+  line-height: 1.75;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+.installer pre { padding: .8rem 1rem 1rem 2.65rem; }
+.installer code span { position: relative; }
+.installer code span::before {
+  content: "";
+  position: absolute;
+  left: -1.5em;
+  top: .36em;
+  width: .38em;
+  height: .38em;
+  border: solid #7edfc2;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.install-command { color: #ffcc8c; font-weight: 500; }
+
+// Guide finder
+.finder-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin: 2rem 0 1rem;
+}
+#guide-count {
+  color: #466172;
+  font: 500 .84rem/1.4 "IBM Plex Mono", monospace;
+}
+#guide-count:not(:empty) { border-left: 1px solid #a1b6c1; padding-left: .8rem; }
+.guide-filter {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: 44%;
+  margin-left: auto;
+  background: var(--panel);
+  border: 1px solid #819ba7;
+  border-radius: .75rem;
+  padding-inline: .95rem .15rem;
+  color: var(--brand-strong);
+  box-sizing: border-box;
+}
+.guide-filter:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+.guide-filter input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  scroll-margin-top: 5rem;
+}
+.guide-filter input:focus { outline: none; }
+.guide-filter input::placeholder { color: #526777; opacity: 1; }
+.guide-filter input::-webkit-search-cancel-button { display: none; }
+.guide-filter button {
+  border: 0;
+  background: #e6f2f6;
+  color: var(--brand-strong);
+  padding: 0 .8rem;
+}
+.guide-filter button:hover { background: #d3e8ef; }
+#guide-keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#guide-empty {
+  background: #fff8e9;
+  border: 1px solid #ddc599;
+  border-radius: .85rem;
+  padding: 1rem;
+}
+.paths { display: flex; gap: 1rem; }
+.paths:has(li[hidden]) { align-items: flex-start; }
+.paths section {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: .95rem;
+  border: 1px solid #ccdbe2;
+  box-shadow: 0 4px 10px #0c243108;
+}
+.path-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #def4ec;
+  padding: .5rem 1rem .5rem 1.2rem;
+}
+.paths section:nth-child(2) .path-title { background: #e0effb; }
+.paths section:nth-child(3) .path-title { background: #ffedc9; }
+.path-title svg { width: 5rem; }
+.paths h3 {
+  color: #173946;
+  font-size: 1.35rem;
+  letter-spacing: -.035em;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
 .paths ul { list-style: none; margin: 0; }
-.paths a { display: block; padding-block: .55rem; border-top: 1px solid #dbe6eb; }
-:focus-visible { outline: 3px solid #d57c2a; outline-offset: 4px; }
+.paths li { margin: 0; }
+.paths li + li { border-top: 1px solid #e1eaee; }
+.paths a {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .78rem 1.2rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #183e50;
+}
+.paths a::after {
+  content: "";
+  flex: none;
+  width: .36rem;
+  height: .36rem;
+  margin-left: auto;
+  border: solid #447583;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.paths a:hover, .paths a:focus-visible { background: #edf7fb; text-decoration: underline; }
+.paths a:focus-visible, .installer button:focus-visible { outline-offset: -3px; }
+.installer button:focus-visible { outline-color: var(--brand-strong); }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.3rem;
+  font-size: .95rem;
+  margin-top: 1rem;
+}
+.project-links a { color: var(--brand-strong); padding-block: .6rem; text-decoration: underline; }
+.guide-filter[hidden] { display: none; }
+
 @media (max-width: 900px) {
-  .paths { grid-template-columns: 1fr; }
-  .terminal-intro { padding: 2rem; }
-  .terminal-intro h1 { font-size: 3.1rem; }
+  .installer { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .installer select { padding-inline: .4rem; }
+  .terminal-intro p { width: 48%; }
+  .paths { gap: .65rem; }
+  .paths a, .path-title { padding-inline: .85rem; }
+  .paths a { font-size: .94rem; }
+  .path-title svg { width: 4.2rem; }
 }
 @media (max-width: 720px) {
   .page-content { padding: .5rem; }
-  .terminal-intro {
-    background: linear-gradient(transparent, #0c2431 36vw), url("workstation.webp") center -4vw / 100% auto no-repeat, #0c2431;
-    padding: 35vw 1.2rem 1.2rem;
+  .setup-desk { --gutter: 1rem; border-radius: 1rem; }
+  .installer { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding: 1.15rem var(--gutter) 1rem; }
+  .install-options p { margin: .4rem 0 .8rem; }
+  .finder-bar { margin-block: 1.45rem .85rem; }
+  .guide-filter { width: 100%; }
+  .paths { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .paths a { font-size: 1rem; padding-block: .72rem; }
+  .path-title svg { width: 4rem; }
+  .path-title { padding-block: .35rem; }
+  .project-links { gap: 0 .95rem; font-size: .9rem; }
+}
+@media (max-width: 620px) {
+  .terminal-intro { padding-block: 42vw 1.2rem; }
+  .terminal-intro::before {
+    inset: 0 0 auto;
+    height: 48vw;
+    background: linear-gradient(transparent 56%, #0c2431 91%),
+      url("workstation.webp") center / cover;
   }
-  .terminal-intro h1 { font-size: 2.6rem; }
-  .terminal-intro p { width: auto; }
-  .terminal-intro small { font-size: .68rem; }
-  .installer select { min-width: 0; flex: 1; }
-  .installer button { width: 100%; }
-  .installer code { font-size: .83rem; }
+  .terminal-intro h1 { max-width: none; margin-block: .4rem .5rem; font-size: clamp(1.7rem, 8.4vw, 2.8rem); }
+  .terminal-intro p { width: auto; max-width: none; margin-bottom: .9rem; }
+  .terminal-intro small { font-size: .72rem; }
+  .terminal-bar { padding-left: .8rem; }
+  .terminal-bar span::before { display: none; }
+  .installer pre { padding: .6rem .55rem .8rem 1.9rem; }
+  .installer pre, .installer pre code { line-height: 1.65; }
+}
+@media (max-width: 380px) {
+  .intro-links { gap: .8rem; }
+  .terminal-intro a { font-size: .92rem; }
+  .terminal-intro a.start { padding-inline: .8rem; }
+  .installer button { padding-inline: .65rem; }
+  .platform { gap: .45rem; }
 }
